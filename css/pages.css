@@ -6,7 +6,7 @@
 .mtbm-page .page-hero .lead{max-width:36em}
 .mtbm-page .page-hero .actions{margin-top:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s3)}
 .mtbm-page .pale{background:var(--mist)}
-.mtbm-page .section{padding:clamp(72px,9vw,128px) 0}
+.mtbm-page .section{padding:clamp(56px,9vw,128px) 0}
 .mtbm-page .section h2{font-size:clamp(2rem,1.35rem + 2.5vw,3.5rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 var(--s5);color:var(--olive-ink);text-wrap:balance}
 .mtbm-page .section h3{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);line-height:1.25;margin:0 0 var(--s2);letter-spacing:-.005em}
 .mtbm-page .dark{background:var(--basil);color:var(--canvas)}
@@ -39,7 +39,7 @@
 .mtbm-page .btn-outline{border:1.5px solid var(--basil);color:var(--basil);background:transparent}
 
 /* Pricing page */
-.mtbm-page .price-grid{grid-template-columns:7fr 5fr;gap:var(--gutter);align-items:end;margin-top:var(--s7)}
+.mtbm-page .price-grid{grid-template-columns:7fr 5fr;gap:var(--gutter);align-items:start;margin-top:var(--s7)}
 .mtbm-page .price-card{border:0;border-radius:var(--radius-img);padding:clamp(28px,3vw,48px);background:var(--mist)}
 .mtbm-page .price-card.featured{background:var(--basil);color:var(--canvas);border:0}
 .mtbm-page .price-card.featured .eyebrow{color:var(--golden)}

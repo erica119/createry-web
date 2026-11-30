@@ -297,6 +297,7 @@ document.querySelectorAll('.tiers button').forEach(btn => {
     const after = Math.round((share - plan) * 100) / 100;
     form.querySelector('#calc-members').textContent = whole.format(members);
     form.querySelector('#calc-gross').textContent = usd.format(gross);
+    if (!staging) return; // payout figures are never computed into the page on production hosts
     form.querySelector('#calc-share').textContent = usd.format(share);
     form.querySelector('#calc-after').textContent = signed(after) + (annual ? ' a month' : '');
     form.querySelector('#calc-annual').textContent = signed(after * 12);
