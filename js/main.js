@@ -187,11 +187,26 @@ document.querySelectorAll('.tiers button').forEach(btn => {
     document.querySelectorAll('.swatch').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
     state.color = e.target.value; render();
   });
+  // Visible feedback for the logo picker. Upload, resize and hand-off behavior are unchanged.
+  const logoStatus = $('#demo-logo-status');
+  const logoHint = logoStatus ? logoStatus.textContent : '';
+  function logoMessage(text, isError) {
+    if (!logoStatus) return;
+    logoStatus.textContent = text;
+    logoStatus.classList.toggle('is-error', !!isError);
+  }
   $('#demo-logo').addEventListener('change', e => {
     const file = e.target.files && e.target.files[0];
-    if (!file || file.size > 3 * 1024 * 1024) return;
+    if (!file) { logoMessage(logoHint, false); return; }
+    if (file.size > 3 * 1024 * 1024) { logoMessage('That file is over 3 MB. Please choose a smaller logo.', true); return; }
     const reader = new FileReader();
-    reader.onload = async () => { state.logo = await shrinkLogo(reader.result); render(); };
+    reader.onerror = () => logoMessage("We couldn't read that file. Please try a PNG, JPG, WebP or SVG.", true);
+    reader.onload = async () => {
+      state.logo = await shrinkLogo(reader.result);
+      if (state.logo) logoMessage('Logo added: ' + file.name, false);
+      else logoMessage("We couldn't open that image. Please try a PNG, JPG, WebP or SVG.", true);
+      render();
+    };
     reader.readAsDataURL(file);
   });
   document.querySelectorAll('.seg button').forEach(btn => btn.addEventListener('click', () => {
