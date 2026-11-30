@@ -1,12 +1,6 @@
 [build]
   publish = "."
 
-# The Createry Journal is not published yet. Production keeps the September 2026 behavior:
-# every /blog address goes to How it works. Deploy previews show the Journal for review.
-# Remove this block when publication is approved.
-[context.production]
-  command = "printf '/blog  /how-it-works  301!\\n/blog/*  /how-it-works  301!\\n' > _redirects"
-
 [[headers]]
   for = "/*"
   [headers.values]
@@ -90,5 +84,18 @@
 [[redirects]]
   from = "/blog/post-tiktok-survival-food-creators-platform-independent-business.html"
   to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+# The post template is used by the paused auto-publish workflow; it is not a public page.
+[[redirects]]
+  from = "/blog/post-template"
+  to = "/blog/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/post-template.html"
+  to = "/blog/"
   status = 301
   force = true
