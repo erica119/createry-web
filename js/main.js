@@ -20,7 +20,7 @@ function calculate() {
   const subscribers = Math.round(audience * rate / 100);
   const gross = subscribers * 9;
   const share = gross * .8;
-  const afterFee = share - 199;
+  const afterFee = share - 99;
   document.querySelector('#subscribers').textContent = number.format(subscribers);
   document.querySelector('#gross').textContent = money.format(gross);
   document.querySelector('#share').textContent = money.format(share);
@@ -80,3 +80,128 @@ contact?.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
+
+// Homepage earnings tiers
+document.querySelectorAll('.tiers button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tiers button').forEach(b => b.classList.toggle('on', b === btn));
+    const n = Number(btn.dataset.n);
+    const total = document.querySelector('#earn-total');
+    const formula = document.querySelector('#earn-formula');
+    if (total) total.textContent = money.format(Math.round(n * 9 * 0.8));
+    if (formula) formula.textContent = `${number.format(n)} households × $9 × 80%`;
+  });
+});
+
+// "See your app" live preview
+(function seeYourApp() {
+  const form = document.querySelector('#demo-form');
+  if (!form) return;
+  const SUPABASE_URL = 'https://xtgbmmiaareidjxsooqh.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0Z2JtbWlhYXJlaWRqeHNvb3FoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMDExMDMsImV4cCI6MjA5MDU3NzEwM30.72XwQavJJj_Ru7pxE0-46wsFUXBSe2GqSH3zmind138';
+  const SAMPLES = [
+    ['Mon', 'Sheet Pan Chicken Fajitas'], ['Tue', 'Creamy Tuscan Pasta'], ['Wed', 'Turkey Taco Bowls'], ['Thu', 'Honey Garlic Salmon'],
+  ];
+  const TONES = ['#E9D9C4', '#DCE3D3', '#EBD3C2', '#E9D9C4'];
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu'];
+  const state = { name: 'Little Kitchen Co.', color: '#1F6F6B', logo: null, mode: 'own', recipes: [] };
+  const $ = sel => document.querySelector(sel);
+  const brandInput = $('#demo-brand'), linksInput = $('#demo-links'), statusEl = $('#demo-status');
+
+  // Darken a color until white text on it is readable (WCAG 4.5:1).
+  function readable(hex) {
+    let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const lum = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    for (let i = 0; i < 20 && 1.05 / (0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b) + 0.05) < 4.5; i++) { r *= 0.9; g *= 0.9; b *= 0.9; }
+    return '#' + [r, g, b].map(c => Math.round(c).toString(16).padStart(2, '0')).join('');
+  }
+  function titleFromUrl(url) {
+    try {
+      const slug = new URL(url).pathname.split('/').filter(Boolean).pop() || '';
+      const words = decodeURIComponent(slug).replace(/\.[a-z]+$/i, '').replace(/[-_]+/g, ' ').replace(/\b(recipe|easy|best)\b/gi, '').trim();
+      return words ? words.replace(/\s+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) : null;
+    } catch { return null; }
+  }
+  function render() {
+    const color = readable(state.color);
+    const name = state.name.trim() || 'Your brand';
+    $('#demo-name').textContent = name;
+    $('#demo-name2').textContent = name;
+    const avatar = $('#demo-avatar');
+    avatar.style.background = color;
+    avatar.innerHTML = '';
+    if (state.logo) { const img = document.createElement('img'); img.src = state.logo; img.alt = ''; avatar.appendChild(img); }
+    else avatar.textContent = name.charAt(0).toUpperCase();
+    $('#demo-cta').style.background = color;
+    const list = $('#demo-list');
+    list.innerHTML = '';
+    const rows = state.mode === 'own' && state.recipes.length
+      ? state.recipes.map((r, i) => [DAYS[i], r.title, r.image])
+      : SAMPLES.map(([d, t]) => [d, t, null]);
+    rows.slice(0, 4).forEach(([day, title, image], i) => {
+      const li = document.createElement('li');
+      const thumb = document.createElement('span'); thumb.className = 'thumb'; thumb.style.background = TONES[i];
+      if (image) { const img = document.createElement('img'); img.src = image; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove(); thumb.appendChild(img); }
+      const text = document.createElement('div');
+      const small = document.createElement('small'); small.textContent = day;
+      const b = document.createElement('b'); b.textContent = title;
+      text.append(small, b); li.append(thumb, text); list.appendChild(li);
+    });
+    const params = new URLSearchParams({ signup: 'creator', brand: name, color: state.color });
+    $('#demo-start').href = 'https://createry.app/?' + params.toString();
+  }
+  brandInput.addEventListener('input', () => { state.name = brandInput.value; render(); });
+  document.querySelectorAll('.swatch').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
+    state.color = btn.dataset.color; $('#demo-color').value = state.color; render();
+  }));
+  $('#demo-color').addEventListener('input', e => {
+    document.querySelectorAll('.swatch').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    state.color = e.target.value; render();
+  });
+  $('#demo-logo').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || file.size > 3 * 1024 * 1024) return;
+    const reader = new FileReader();
+    reader.onload = () => { state.logo = reader.result; render(); };
+    reader.readAsDataURL(file);
+  });
+  document.querySelectorAll('.seg button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
+    state.mode = btn.dataset.mode;
+    $('#demo-own').hidden = state.mode !== 'own';
+    $('#demo-samples').hidden = state.mode === 'own';
+    render();
+  }));
+  let timer;
+  linksInput.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const urls = linksInput.value.split(/\s+/).filter(u => /^https?:\/\//i.test(u)).slice(0, 3);
+      // Show titles from the links right away, then fill in real titles and photos if the preview service answers.
+      state.recipes = urls.map(u => ({ url: u, title: titleFromUrl(u) || 'Your recipe', image: null }));
+      render();
+      if (!urls.length) { statusEl.textContent = 'We pull the title and photo from each link.'; return; }
+      statusEl.textContent = 'Getting your recipes…';
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/preview-recipe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'apikey': SUPABASE_ANON_KEY },
+          body: JSON.stringify({ urls }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        const data = await res.json();
+        state.recipes = state.recipes.map(r => {
+          const found = (data.recipes || []).find(x => x.url === r.url);
+          return found && found.title ? { ...r, title: found.title, image: found.image || null } : r;
+        });
+        statusEl.textContent = 'Here they are. Sign up to bring in your whole library.';
+      } catch {
+        statusEl.textContent = 'Your recipes come in fully once you sign up.';
+      }
+      render();
+    }, 600);
+  });
+  render();
+})();
