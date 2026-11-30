@@ -1,6 +1,12 @@
 [build]
   publish = "."
 
+# The Createry Journal is not published yet. Production keeps the September 2026 behavior:
+# every /blog address goes to How it works. Deploy previews show the Journal for review.
+# Remove this block when publication is approved.
+[context.production]
+  command = "printf '/blog  /how-it-works  301!\\n/blog/*  /how-it-works  301!\\n' > _redirects"
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -12,3 +18,77 @@
   from = "/home"
   to = "/"
   status = 301
+
+# Journal: archived articles and old addresses that were linked from the listing go to the revised article.
+# Other deleted May 2026 addresses (live under six hours, unrelated or competitor-led) are left to 404.
+[[redirects]]
+  from = "/blog/tiktok-grocery-apps-food-creator-monetization"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/tiktok-grocery-apps-food-creator-monetization.html"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/shoppable-recipe-revolution-monetize-food-content"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/shoppable-recipe-revolution-monetize-food-content.html"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/creator-first-recipe-platforms-revenue-revolution"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/creator-first-recipe-platforms-revenue-revolution.html"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-monetize-food-blog-meal-planning-app"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-monetize-food-blog-meal-planning-app.html"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/tiktok-grocery-cart-integration-food-creators"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/tiktok-grocery-cart-integration-food-creators.html"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/post-tiktok-survival-food-creators-platform-independent-business"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/post-tiktok-survival-food-creators-platform-independent-business.html"
+  to = "/blog/tiktok-to-cart-technology-food-creators"
+  status = 301
+  force = true

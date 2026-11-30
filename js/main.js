@@ -265,6 +265,14 @@ document.querySelectorAll('.tiers button').forEach(btn => {
 
 // Illustrative earnings calculator. Pure local arithmetic: nothing entered here is stored or sent.
 // The 80%-of-gross illustration is shown only on local and deploy-preview hosts (release gate B3).
+// Staging-only content (labeled illustrations, the unpublished Journal) shows on localhost and Netlify deploy previews only.
+(function stagingGate() {
+  const host = window.location.hostname;
+  const staging = host === 'localhost' || host === '127.0.0.1' || /--createryweb\.netlify\.app$/.test(host);
+  document.querySelectorAll('[data-staging-only]').forEach(el => { el.hidden = !staging; });
+  document.querySelectorAll('[data-production-only]').forEach(el => { el.hidden = staging; });
+})();
+
 (function earningsCalculator() {
   const form = document.querySelector('#calc');
   if (!form) return;
