@@ -101,7 +101,9 @@ document.querySelectorAll('.tiers button').forEach(btn => {
   const SUPABASE_URL = 'https://xtgbmmiaareidjxsooqh.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0Z2JtbWlhYXJlaWRqeHNvb3FoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMDExMDMsImV4cCI6MjA5MDU3NzEwM30.72XwQavJJj_Ru7pxE0-46wsFUXBSe2GqSH3zmind138';
   const SAMPLES = [
-    ['Mon', 'Sheet Pan Chicken Fajitas'], ['Tue', 'Creamy Tuscan Pasta'], ['Wed', 'Turkey Taco Bowls'], ['Thu', 'Honey Garlic Salmon'],
+    // The third value is a preview photo for the sample week. Sample recipes never transfer to sign up.
+    ['Mon', 'Sheet Pan Chicken Fajitas', '/images/photos/sample-fajitas-480.jpg'], ['Tue', 'Creamy Tuscan Pasta', '/images/photos/sample-tuscan-pasta-480.jpg'],
+    ['Wed', 'Turkey Taco Bowls', '/images/photos/sample-taco-bowl-480.jpg'], ['Thu', 'Honey Garlic Salmon', '/images/photos/sample-salmon-480.jpg'],
   ];
   const TONES = ['#E9D9C4', '#DCE3D3', '#EBD3C2', '#E9D9C4'];
   const DAYS = ['Mon', 'Tue', 'Wed', 'Thu'];
@@ -165,7 +167,7 @@ document.querySelectorAll('.tiers button').forEach(btn => {
     list.innerHTML = '';
     const rows = state.mode === 'own' && state.recipes.length
       ? state.recipes.map((r, i) => [DAYS[i], r.title, r.image])
-      : SAMPLES.map(([d, t]) => [d, t, null]);
+      : SAMPLES.map(([d, t, img]) => [d, t, img]);
     rows.slice(0, 4).forEach(([day, title, image], i) => {
       const li = document.createElement('li');
       const thumb = document.createElement('span'); thumb.className = 'thumb'; thumb.style.background = TONES[i];
@@ -187,11 +189,26 @@ document.querySelectorAll('.tiers button').forEach(btn => {
     document.querySelectorAll('.swatch').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
     state.color = e.target.value; render();
   });
+  // Visible feedback for the logo picker. Upload, resize and hand-off behavior are unchanged.
+  const logoStatus = $('#demo-logo-status');
+  const logoHint = logoStatus ? logoStatus.textContent : '';
+  function logoMessage(text, isError) {
+    if (!logoStatus) return;
+    logoStatus.textContent = text;
+    logoStatus.classList.toggle('is-error', !!isError);
+  }
   $('#demo-logo').addEventListener('change', e => {
     const file = e.target.files && e.target.files[0];
-    if (!file || file.size > 3 * 1024 * 1024) return;
+    if (!file) { logoMessage(logoHint, false); return; }
+    if (file.size > 3 * 1024 * 1024) { logoMessage('That file is over 3 MB. Please choose a smaller logo.', true); return; }
     const reader = new FileReader();
-    reader.onload = async () => { state.logo = await shrinkLogo(reader.result); render(); };
+    reader.onerror = () => logoMessage("We couldn't read that file. Please try a PNG, JPG, WebP or SVG.", true);
+    reader.onload = async () => {
+      state.logo = await shrinkLogo(reader.result);
+      if (state.logo) logoMessage('Logo added: ' + file.name, false);
+      else logoMessage("We couldn't open that image. Please try a PNG, JPG, WebP or SVG.", true);
+      render();
+    };
     reader.readAsDataURL(file);
   });
   document.querySelectorAll('.seg button').forEach(btn => btn.addEventListener('click', () => {
@@ -231,4 +248,69 @@ document.querySelectorAll('.tiers button').forEach(btn => {
     }, 600);
   });
   render();
+})();
+// Household journey: user-controlled step buttons. Each shows its screen; nothing advances on its own.
+(function journeySteps() {
+  const steps = [...document.querySelectorAll('.journey-steps button[aria-controls]')];
+  if (!steps.length) return;
+  function select(step) {
+    steps.forEach(b => {
+      const on = b === step;
+      b.setAttribute('aria-pressed', String(on));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  steps.forEach(b => b.addEventListener('click', () => select(b)));
+})();
+
+// Illustrative earnings calculator. Pure local arithmetic: nothing entered here is stored or sent.
+// The 80%-of-gross illustration is shown only on local and deploy-preview hosts (release gate B3).
+// Staging-only content (labeled illustrations, the unpublished Journal) shows on localhost and Netlify deploy previews only.
+(function stagingGate() {
+  const host = window.location.hostname;
+  const staging = host === 'localhost' || host === '127.0.0.1' || /--createryweb\.netlify\.app$/.test(host);
+  document.querySelectorAll('[data-staging-only]').forEach(el => { el.hidden = !staging; });
+  document.querySelectorAll('[data-production-only]').forEach(el => { el.hidden = staging; });
+})();
+
+(function earningsCalculator() {
+  const form = document.querySelector('#calc');
+  if (!form) return;
+  const host = window.location.hostname;
+  const staging = host === 'localhost' || host === '127.0.0.1' || /--createryweb\.netlify\.app$/.test(host);
+  document.querySelectorAll('[data-staging-only]').forEach(el => { el.hidden = !staging; });
+  document.querySelectorAll('[data-production-only]').forEach(el => { el.hidden = staging; });
+  const HOUSEHOLD_PRICE = 9, SHARE = 0.8, PLAN_MONTHLY = 99, PLAN_ANNUAL = 999;
+  const audienceEl = form.querySelector('#calc-audience'), rateEl = form.querySelector('#calc-rate');
+  const rateOut = form.querySelector('#calc-rate-out'), note = form.querySelector('#calc-audience-note');
+  const noteText = note.textContent;
+  const whole = new Intl.NumberFormat('en-US');
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const signed = n => (n < 0 ? '−' : '') + usd.format(Math.abs(n));
+  function update() {
+    const raw = audienceEl.value.trim();
+    const parsed = Number(raw);
+    const valid = raw !== '' && Number.isFinite(parsed) && parsed >= 0 && Number.isInteger(parsed) && parsed <= 100000000;
+    audienceEl.setAttribute('aria-invalid', String(!valid && raw !== ''));
+    note.textContent = valid || raw === '' ? noteText : 'Enter a whole number from 0 to 100,000,000.';
+    note.classList.toggle('is-error', !valid && raw !== '');
+    const audience = valid ? parsed : 0;
+    const rate = Math.min(10, Math.max(0, Number(rateEl.value) || 0));
+    rateOut.textContent = (Number.isInteger(rate) ? rate : rate.toFixed(1)) + '%';
+    const annual = form.querySelector('input[name=calc-billing]:checked')?.value === 'annual';
+    const members = Math.floor(audience * rate / 100);
+    const gross = members * HOUSEHOLD_PRICE;
+    const share = gross * SHARE;
+    const plan = annual ? PLAN_ANNUAL / 12 : PLAN_MONTHLY;
+    const after = Math.round((share - plan) * 100) / 100;
+    form.querySelector('#calc-members').textContent = whole.format(members);
+    form.querySelector('#calc-gross').textContent = usd.format(gross);
+    if (!staging || !form.querySelector('#calc-share')) return; // payout rows are not part of the production markup
+    form.querySelector('#calc-share').textContent = usd.format(share);
+    form.querySelector('#calc-after').textContent = signed(after) + (annual ? ' a month' : '');
+    form.querySelector('#calc-annual').textContent = signed(after * 12);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
 })();

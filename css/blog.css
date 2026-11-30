@@ -1,0 +1,72 @@
+/* Blog: Made to Be More editorial extension. Loaded after home.css and pages.css on /blog pages only. */
+.mtbm-blog .blog-measure{max-width:46rem}
+.mtbm-blog .blog-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 var(--s4);font-size:14px;color:#5A6052}
+.mtbm-blog .blog-meta span+span::before{content:'·';margin-right:14px;color:#8A9080}
+.mtbm-blog .blog-tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tomato-deep)}
+.mtbm-blog .blog-meta .blog-tag+span::before{content:'';margin:0}
+
+/* Article hero */
+.blog-hero{padding:clamp(56px,8vw,112px) 0 clamp(40px,5vw,64px);background:var(--mist);border-bottom:1px solid var(--border)}
+.blog-crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--s6);font-size:14px;color:#5A6052}
+.blog-crumbs a{color:var(--basil);font-weight:700;text-underline-offset:4px}
+.mtbm-blog .blog-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,1.5rem + 2.6vw,3.75rem);line-height:1.08;letter-spacing:-.018em;margin:0 0 var(--s5);color:var(--olive-ink);text-wrap:balance}
+.mtbm-blog .blog-hero .lead{margin:0;font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.6;color:#3F4538}
+
+/* Article body: long-form reading */
+.blog-body{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(56px,7vw,104px);font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.75;color:var(--olive-ink)}
+.blog-body>*{margin:0 0 1.25em}
+.blog-body>:first-child::first-letter{font-family:var(--serif);font-weight:600;float:left;font-size:3.4em;line-height:.9;margin:.06em .1em 0 0;color:var(--basil)}
+.blog-body h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,1.3rem + 1.1vw,2.25rem);line-height:1.15;letter-spacing:-.01em;margin:2em 0 .6em;color:var(--olive-ink)}
+.blog-body h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.25rem,1.15rem + .45vw,1.5rem);line-height:1.25;margin:1.6em 0 .5em;color:var(--olive-ink)}
+.blog-body strong{font-weight:700;color:#1A1D16}
+.blog-body ul,.blog-body ol{padding-left:1.25em}
+.blog-body li{margin:0 0 .5em}
+.blog-body li::marker{color:var(--tomato)}
+.blog-body a{color:var(--basil);text-underline-offset:4px}
+
+/* Listing */
+.blog-index{padding:clamp(56px,8vw,112px) 0}
+.blog-lead{max-width:52rem;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--border)}
+.mtbm-blog .blog-lead h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,1.4rem + 2.4vw,3.5rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 var(--s5);text-wrap:balance}
+.blog-lead h2 a,.blog-entry h2 a,.blog-entry h3 a{color:inherit;text-decoration:none}
+.blog-lead h2 a:hover,.blog-entry h2 a:hover,.blog-entry h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.blog-lead .lead{margin:0 0 var(--s6);max-width:38em}
+.blog-list{list-style:none;margin:0;padding:0}
+.blog-list-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter)}
+.blog-entry{padding:var(--s7) 0;border-bottom:1px solid var(--border)}
+.mtbm-blog .blog-entry h2,.mtbm-blog .blog-entry h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,1.2rem + .8vw,1.875rem);line-height:1.18;margin:0 0 var(--s3);color:var(--olive-ink);text-wrap:balance}
+.blog-entry>p:not(.blog-meta){margin:0 0 var(--s4);color:#3F4538;line-height:1.6}
+.blog-more{font-weight:700;color:var(--basil);text-underline-offset:5px}
+
+/* Related */
+.blog-related{padding:clamp(56px,7vw,96px) 0;background:var(--canvas);border-top:1px solid var(--border)}
+.mtbm-blog .blog-related h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);line-height:1.1;margin:0 0 var(--s4)}
+.blog-related .blog-entry:last-child{border-bottom:0}
+
+/* Cookie notice (existing behavior, restyled) */
+.cookie-note{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);max-width:56rem;margin:0 auto;padding:var(--s4) var(--s5);background:var(--basil);color:var(--canvas);border-radius:var(--radius-img);box-shadow:0 24px 48px -24px rgba(20,35,28,.5);font-size:15px}
+.cookie-note[hidden]{display:none}
+.cookie-note p{margin:0;flex:1 1 22rem;line-height:1.5}
+.cookie-note a{color:var(--golden)}
+.cookie-note .btn{background:var(--canvas);color:var(--basil);min-height:44px}
+
+@media (max-width:767px){
+  .blog-list-index{grid-template-columns:1fr}
+  .blog-lead .btn{width:100%}
+  .blog-body>:first-child::first-letter{font-size:3em}
+}
+
+/* Featured photograph beside the lead article, optional thumbnails in the list */
+.blog-lead.has-img{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.blog-lead-img{margin:0}
+.blog-lead-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-img)}
+.blog-entry.has-img{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--s5);align-items:start}
+.blog-entry-img img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-img)}
+.blog-draft{display:inline-block;margin:0 0 var(--s4);padding:6px 12px;border-radius:var(--radius-btn);background:var(--golden);color:var(--olive-ink);font-size:13px;font-weight:700}
+.blog-draft[hidden]{display:none}
+@media (max-width:1023px){
+  .blog-lead.has-img{grid-template-columns:1fr}
+  .blog-lead-img{order:-1}
+}
+@media (max-width:767px){.blog-entry.has-img{grid-template-columns:1fr}}
+@media (max-width:640px){.mtbm-blog .blog-meta .blog-tag{flex-basis:100%}.mtbm-blog .blog-meta .blog-tag+span::before{display:none}}

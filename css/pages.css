@@ -1,0 +1,91 @@
+/* Made to Be More: secondary marketing pages. Content and behavior are unchanged; this restyles the shared page classes. */
+
+.mtbm-page main{background:var(--canvas)}
+.mtbm-page .page-hero{padding:clamp(64px,9vw,128px) 0 clamp(48px,6vw,88px);background:var(--canvas);border-bottom:1px solid var(--border)}
+.mtbm-page .page-hero h1{font-size:clamp(2.6rem,1.6rem + 3.6vw,5rem);line-height:1.04;letter-spacing:-.022em;margin:0 0 var(--s5);max-width:15em;color:var(--olive-ink);text-wrap:balance}
+.mtbm-page .page-hero .lead{max-width:36em}
+.mtbm-page .page-hero .actions{margin-top:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s3)}
+.mtbm-page .pale{background:var(--mist)}
+.mtbm-page .section{padding:clamp(56px,9vw,128px) 0}
+.mtbm-page .section h2{font-size:clamp(2rem,1.35rem + 2.5vw,3.5rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 var(--s5);color:var(--olive-ink);text-wrap:balance}
+.mtbm-page .section h3{font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);line-height:1.25;margin:0 0 var(--s2);letter-spacing:-.005em}
+.mtbm-page .dark{background:var(--basil);color:var(--canvas)}
+.mtbm-page .dark h2,.mtbm-page .dark h3{color:var(--canvas)}
+.mtbm-page .dark .lead,.mtbm-page .dark p{color:#DDE5D8}
+.mtbm-page .dark .eyebrow{color:var(--golden)}
+.mtbm-page .split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--s7);align-items:start}
+.mtbm-page .split>:first-child{grid-column:1 / span 5}
+.mtbm-page .split>:last-child{grid-column:7 / span 6}
+.mtbm-page .split .lead{margin-bottom:var(--s6)}
+.mtbm-page .number{display:block;font-family:var(--serif);font-style:italic;font-size:20px;font-weight:500;letter-spacing:0;color:var(--tomato)}
+.mtbm-page .steps{margin:0;border-top:1px solid var(--border)}
+.mtbm-page .step{grid-template-columns:56px 1fr;gap:var(--s4);padding:var(--s5) 0;border-top:0;border-bottom:1px solid var(--border)}
+.mtbm-page .step p,.mtbm-page .feature p,.mtbm-page .faq p{color:var(--text-2);font-size:16px}
+.mtbm-page .feature-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s7);margin-top:var(--s6);border-top:1px solid #C9CFBD}
+.mtbm-page .feature{padding:var(--s5) 0;border:0;border-bottom:1px solid #C9CFBD;border-radius:0;background:none}
+.mtbm-page .feature b{font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,1.1rem + .4vw,1.4rem);margin-bottom:var(--s2)}
+.mtbm-page .card{background:var(--basil-deep);border:1px solid rgba(250,247,240,.16);border-radius:var(--radius-img);padding:clamp(28px,3vw,44px);min-height:0}
+.mtbm-page .dark .card .number{color:var(--golden);font-family:var(--sans);font-style:normal;font-size:12px;font-weight:800;letter-spacing:.14em}
+.mtbm-page .card h3{font-size:clamp(1.5rem,1.3rem + .8vw,2rem)}
+.mtbm-page .proof{margin-top:var(--s6);border-left:2px solid var(--tomato);background:var(--white);padding:var(--s5);border-radius:0 var(--radius-img) var(--radius-img) 0;color:var(--text-2);font-size:16px}
+.mtbm-page .field-note{color:var(--text-2)}
+.mtbm-page .opportunity-panel{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-img);padding:clamp(28px,3vw,44px);box-shadow:none}
+.mtbm-page .opportunity-panel .number{font-family:var(--sans);font-style:normal;font-size:12px;font-weight:800;letter-spacing:.14em;margin-bottom:var(--s3)}
+.mtbm-page .opportunity-panel h3{font-size:clamp(1.5rem,1.3rem + .8vw,2rem)}
+.mtbm-page .opportunity-panel ul{list-style:none;padding:0;margin:var(--s5) 0;border-top:1px solid var(--border);line-height:1.5}
+.mtbm-page .opportunity-panel li{padding:10px 0 10px 22px;border-bottom:1px solid var(--border);position:relative}
+.mtbm-page .opportunity-panel li::before{content:'';position:absolute;left:2px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--basil)}
+.mtbm-page .opportunity-panel p{color:var(--text-2);font-size:15px;margin:0}
+.mtbm-page .btn-outline{border:1.5px solid var(--basil);color:var(--basil);background:transparent}
+
+/* Pricing page */
+.mtbm-page .price-grid{grid-template-columns:7fr 5fr;gap:var(--gutter);align-items:start;margin-top:var(--s7)}
+.mtbm-page .price-card{border:0;border-radius:var(--radius-img);padding:clamp(28px,3vw,48px);background:var(--mist)}
+.mtbm-page .price-card.featured{background:var(--basil);color:var(--canvas);border:0}
+.mtbm-page .price-card.featured .eyebrow{color:var(--golden)}
+.mtbm-page .price-card.featured h3,.mtbm-page .price-card.featured .price{color:var(--canvas)}
+.mtbm-page .price-card.featured p,.mtbm-page .price-card.featured ul{color:#DDE5D8}
+.mtbm-page .price{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,2.4rem + 2vw,4.25rem);letter-spacing:-.02em;line-height:1.05;margin:var(--s3) 0}
+.mtbm-page .price small{font-family:var(--sans);font-size:16px;color:inherit;opacity:.8}
+.mtbm-page .price-card ul{list-style:none;padding:0;margin:var(--s5) 0 var(--s6);border-top:1px solid rgba(36,39,32,.14);line-height:1.5;color:var(--olive-ink)}
+.mtbm-page .price-card li{padding:10px 0;border-bottom:1px solid rgba(36,39,32,.14)}
+.mtbm-page .price-card.featured ul,.mtbm-page .price-card.featured li{border-color:rgba(250,247,240,.22)}
+.mtbm-page .price-card.featured .btn-primary{background:var(--canvas);color:var(--basil)}
+.mtbm-page .calculator{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:0;border-radius:var(--radius-img);box-shadow:0 40px 70px -45px rgba(24,49,40,.45);margin-top:var(--s7);background:var(--canvas)}
+.mtbm-page .calc-inputs,.mtbm-page .calc-results{padding:clamp(28px,3.5vw,52px)}
+.mtbm-page .calc-inputs .field label{font-size:15px;font-weight:700}
+.mtbm-page .calc-inputs input[type=number]{min-height:52px;border:1.5px solid #C3C8BA;border-radius:var(--radius-btn);font-size:18px;font-variant-numeric:tabular-nums;background:var(--white)}
+.mtbm-page .calc-inputs input[type=range]{accent-color:var(--basil);margin-top:12px;width:100%}
+.mtbm-page .calc-line{border-color:var(--border);font-size:15.5px}
+.mtbm-page .calc-results{background:var(--basil);color:var(--canvas)}
+.mtbm-page .calc-results .eyebrow{color:var(--golden)}
+.mtbm-page .calc-results .calc-line{border-color:rgba(250,247,240,.2)}
+.mtbm-page .calc-total{background:var(--basil-deep);border-radius:6px}
+.mtbm-page .calc-total span{color:#C9D3C4}
+.mtbm-page .calc-total strong{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;color:var(--golden)}
+.mtbm-page .equation,.mtbm-page .calc-results .disclaimer{color:#C9D3C4}
+.mtbm-page .calc-results .btn-light{margin-top:var(--s4)}
+.mtbm-page .faq{border-top:1px solid var(--border);padding:var(--s5) 0}
+.mtbm-page .faq h3{font-size:clamp(1.15rem,1.05rem + .3vw,1.3rem);margin:0 0 var(--s2)}
+
+/* Contact form */
+.mtbm-page .form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-img);padding:clamp(24px,3.5vw,48px);box-shadow:0 30px 60px -45px rgba(24,49,40,.4)}
+.mtbm-page .form-card .field label{font-size:15px;font-weight:700;color:var(--olive-ink)}
+.mtbm-page .form-card input,.mtbm-page .form-card select,.mtbm-page .form-card textarea{min-height:52px;border:1.5px solid #C3C8BA;border-radius:var(--radius-btn);background:var(--canvas);font-size:17px;color:var(--olive-ink)}
+.mtbm-page .form-card input:focus-visible,.mtbm-page .form-card select:focus-visible,.mtbm-page .form-card textarea:focus-visible{border-color:var(--basil);background:var(--white)}
+.mtbm-page .form-status{margin:var(--s3) 0 0;color:var(--basil);font-weight:600}
+
+@media (max-width:1023px){
+  .mtbm-page .split>:first-child,.mtbm-page .split>:last-child{grid-column:1 / -1}
+  .mtbm-page .price-grid,.mtbm-page .calculator{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .mtbm-page .feature-list{grid-template-columns:1fr}
+  .mtbm-page .page-hero .actions .btn{width:100%}
+  .mtbm-page .step{grid-template-columns:44px 1fr}
+}
+.mtbm-page .page-hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center}
+.mtbm-page .page-hero-copy{grid-column:1 / span 6}
+.mtbm-page .page-hero-photo{grid-column:8 / span 5;margin:0}
+.mtbm-page .page-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-img)}
+@media (max-width:1023px){.mtbm-page .page-hero-copy,.mtbm-page .page-hero-photo{grid-column:1 / -1}.mtbm-page .page-hero-photo{margin-top:var(--s7)}}
