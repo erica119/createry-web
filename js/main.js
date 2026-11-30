@@ -123,6 +123,33 @@ document.querySelectorAll('.tiers button').forEach(btn => {
       return words ? words.replace(/\s+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) : null;
     } catch { return null; }
   }
+  // The logo and recipe links ride in the URL fragment, which browsers never send to a server.
+  // The app reads it once on arrival and carries it through sign up.
+  function handoffFragment() {
+    const recipes = state.mode === 'own' ? state.recipes.map(r => ({ url: r.url, title: r.title })) : [];
+    if (!state.logo && !recipes.length) return '';
+    const json = JSON.stringify({ logo: state.logo || undefined, recipes: recipes.length ? recipes : undefined });
+    const bytes = new TextEncoder().encode(json);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return '#demo=' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  // Shrink an uploaded logo to at most 256px so it fits in the hand-off link.
+  function shrinkLogo(dataUrl) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 256 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.onerror = () => resolve(null);
+      img.src = dataUrl;
+    });
+  }
   function render() {
     const color = readable(state.color);
     const name = state.name.trim() || 'Your brand';
@@ -149,7 +176,7 @@ document.querySelectorAll('.tiers button').forEach(btn => {
       text.append(small, b); li.append(thumb, text); list.appendChild(li);
     });
     const params = new URLSearchParams({ signup: 'creator', brand: name, color: state.color });
-    $('#demo-start').href = 'https://createry.app/?' + params.toString();
+    $('#demo-start').href = 'https://createry.app/?' + params.toString() + handoffFragment();
   }
   brandInput.addEventListener('input', () => { state.name = brandInput.value; render(); });
   document.querySelectorAll('.swatch').forEach(btn => btn.addEventListener('click', () => {
@@ -164,7 +191,7 @@ document.querySelectorAll('.tiers button').forEach(btn => {
     const file = e.target.files && e.target.files[0];
     if (!file || file.size > 3 * 1024 * 1024) return;
     const reader = new FileReader();
-    reader.onload = () => { state.logo = reader.result; render(); };
+    reader.onload = async () => { state.logo = await shrinkLogo(reader.result); render(); };
     reader.readAsDataURL(file);
   });
   document.querySelectorAll('.seg button').forEach(btn => btn.addEventListener('click', () => {
@@ -196,9 +223,9 @@ document.querySelectorAll('.tiers button').forEach(btn => {
           const found = (data.recipes || []).find(x => x.url === r.url);
           return found && found.title ? { ...r, title: found.title, image: found.image || null } : r;
         });
-        statusEl.textContent = 'Here they are. Sign up to bring in your whole library.';
+        statusEl.textContent = 'Here they are. They will be waiting in your Recipes page after you sign up.';
       } catch {
-        statusEl.textContent = 'Your recipes come in fully once you sign up.';
+        statusEl.textContent = 'Your links will be waiting in your Recipes page after you sign up.';
       }
       render();
     }, 600);
