@@ -16,7 +16,7 @@
 
 <section class="hero3" aria-labelledby="hero-title">
 <div class="hero3-media">
-<picture><source type="image/avif" srcset="/images/photos/hero-kitchen-800.avif 800w, /images/photos/hero-kitchen-1200.avif 1200w, /images/photos/hero-kitchen-1800.avif 1800w" sizes="(min-width: 1024px) 62vw, 100vw"><source type="image/webp" srcset="/images/photos/hero-kitchen-800.webp 800w, /images/photos/hero-kitchen-1200.webp 1200w, /images/photos/hero-kitchen-1800.webp 1800w" sizes="(min-width: 1024px) 62vw, 100vw"><img src="/images/photos/hero-kitchen-1200.jpg" alt="A cook lifting the lid of an orange pot at a kitchen island set with lemons, greens and pepper mills" width="1200" height="800" fetchpriority="high"></picture>
+<picture><source type="image/avif" srcset="/images/photos/hero-daylight-800.avif 800w, /images/photos/hero-daylight-1200.avif 1200w, /images/photos/hero-daylight-1800.avif 1800w" sizes="(min-width: 1024px) 62vw, 100vw"><source type="image/webp" srcset="/images/photos/hero-daylight-800.webp 800w, /images/photos/hero-daylight-1200.webp 1200w, /images/photos/hero-daylight-1800.webp 1800w" sizes="(min-width: 1024px) 62vw, 100vw"><img src="/images/photos/hero-daylight-1200.jpg" alt="A home cook in a cream cardigan arranging a board of cheese, olives and tomatoes at a sunlit kitchen table" width="1200" height="800" fetchpriority="high"></picture>
 </div>
 <div class="wrap hero3-grid">
 <div class="hero3-copy">
@@ -26,18 +26,19 @@
 <div class="actions"><a class="btn btn-primary" href="#demo">Build your app free</a><a class="btn btn-quiet" href="#how">Explore the experience <span aria-hidden="true">→</span></a></div>
 <p class="micro">Your first 30 days on the creator plan are free.</p>
 </div>
-<figure class="app-frame hero3-app" aria-label="Illustrative preview of a creator's meal planning app">
-<span class="illus-tag">Illustrative</span>
-<div class="app-top"><span class="app-menu" aria-hidden="true"></span><strong>Little Kitchen Co.</strong></div>
-<div class="app-tabs" aria-hidden="true"><span class="on">Plan</span><span>Recipes</span><span>Shop</span></div>
-<div class="app-week"><span aria-hidden="true">‹</span><b>This week</b><span aria-hidden="true">›</span></div>
-<ul class="app-rows">
-<li><img src="/images/photos/pasta-greens-240.jpg" alt="" width="240" height="175" loading="lazy"><div><small>Mon</small><b>Pappardelle with sage and mushrooms</b></div></li>
-<li><img src="/images/photos/pasta-red-240.jpg" alt="" width="240" height="150" loading="lazy"><div><small>Tue</small><b>Tagliatelle with seared steak</b></div></li>
-<li><img src="/images/photos/table-overhead-240.jpg" alt="" width="240" height="160" loading="lazy"><div><small>Wed</small><b>Mezze for the whole table</b></div></li>
+<figure class="hero-phone hero3-app" aria-labelledby="hero-phone-note">
+<div class="hp-device"><div class="hp-screen">
+<div class="hp-status" aria-hidden="true"><span>9:41</span><span class="hp-island"></span><span class="hp-icons"></span></div>
+<div class="hp-head"><span class="hp-avatar" aria-hidden="true">L</span><div><strong>Little Kitchen Co.</strong><small>Your week, planned</small></div></div>
+<div class="hp-feature"><img src="/images/photos/pasta-nests-480.jpg" alt="" width="480" height="320" loading="lazy"><span>Tonight</span></div>
+<p class="hp-feature-title">Fresh tagliatelle with cherry tomatoes</p>
+<ul class="hp-rows">
+<li><img src="/images/photos/pasta-greens-240.jpg" alt="" width="240" height="175" loading="lazy"><div><small>Tue</small><b>Pappardelle with sage</b></div></li>
+<li><img src="/images/photos/sample-salmon-480.jpg" alt="" width="480" height="317" loading="lazy"><div><small>Wed</small><b>Glazed salmon and greens</b></div></li>
 </ul>
-<div class="app-cta">Send the week to Instacart</div>
-<figcaption class="sr-only">Illustration of a weekly plan screen with sample recipe names. Not a real creator's app.</figcaption>
+<div class="hp-cta">Send the week to Instacart</div>
+</div></div>
+<figcaption id="hero-phone-note" class="hp-note">Illustrative preview with sample recipes</figcaption>
 </figure>
 </div>
 </section>
@@ -57,6 +58,7 @@
 <div class="wrap">
 <div class="demo3-surface">
 <form class="demo-form" id="demo-form" onsubmit="return false">
+<a class="jump-preview" href="#demo-preview">View my live preview <span aria-hidden="true">↓</span></a>
 <div class="demo-step"><span class="step-num" aria-hidden="true">01</span>
 <div class="field"><label for="demo-brand">Your brand name</label><input id="demo-brand" value="Little Kitchen Co." maxlength="40" autocomplete="organization"></div>
 </div>
@@ -76,12 +78,7 @@
 <p class="field-note" id="demo-samples" hidden>We'll fill your preview with sample family dinners. Sample recipes are for this preview only.</p>
 </div>
 </div>
-<div class="demo-go">
-<a class="btn btn-primary" id="demo-start" href="https://createry.app/?signup=creator">Continue building my app</a>
-<p class="field-note">Your brand name, color and logo carry into creator setup. Recipe links you add here wait on your Recipes page, ready for you to add, when you sign up in this same browser. Your first 30 days are free.</p>
-</div>
-</form>
-<div class="demo-visual" aria-label="Live preview of your app">
+<div class="demo-visual" id="demo-preview" role="region" aria-label="Live preview of your app">
 <p class="preview-label" aria-hidden="true"><span class="live-dot"></span>Live preview</p>
 <div class="phone"><div class="phone-screen" id="demo-phone">
 <div class="phone-head"><span class="avatar" id="demo-avatar" style="background:#1F6F6B">L</span><div><strong id="demo-name">Little Kitchen Co.</strong></div></div>
@@ -90,6 +87,11 @@
 <div class="phone-cta" id="demo-cta" style="background:#1F6F6B">Send the week to Instacart</div>
 </div></div>
 </div>
+<div class="demo-go">
+<a class="btn btn-primary" id="demo-start" href="https://createry.app/?signup=creator">Continue building my app</a>
+<p class="field-note">Your brand name, color and logo carry into creator setup. Recipe links you add here wait on your Recipes page, ready for you to add, when you sign up in this same browser. Your first 30 days are free.</p>
+</div>
+</form>
 </div>
 </div>
 </section>

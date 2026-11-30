@@ -101,7 +101,9 @@ document.querySelectorAll('.tiers button').forEach(btn => {
   const SUPABASE_URL = 'https://xtgbmmiaareidjxsooqh.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0Z2JtbWlhYXJlaWRqeHNvb3FoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMDExMDMsImV4cCI6MjA5MDU3NzEwM30.72XwQavJJj_Ru7pxE0-46wsFUXBSe2GqSH3zmind138';
   const SAMPLES = [
-    ['Mon', 'Sheet Pan Chicken Fajitas'], ['Tue', 'Creamy Tuscan Pasta'], ['Wed', 'Turkey Taco Bowls'], ['Thu', 'Honey Garlic Salmon'],
+    // The third value is a preview photo for the sample week. Sample recipes never transfer to sign up.
+    ['Mon', 'Sheet Pan Chicken Fajitas', '/images/photos/sample-fajitas-480.jpg'], ['Tue', 'Creamy Tuscan Pasta', '/images/photos/sample-tuscan-pasta-480.jpg'],
+    ['Wed', 'Turkey Taco Bowls', '/images/photos/sample-taco-bowl-480.jpg'], ['Thu', 'Honey Garlic Salmon', '/images/photos/sample-salmon-480.jpg'],
   ];
   const TONES = ['#E9D9C4', '#DCE3D3', '#EBD3C2', '#E9D9C4'];
   const DAYS = ['Mon', 'Tue', 'Wed', 'Thu'];
@@ -165,7 +167,7 @@ document.querySelectorAll('.tiers button').forEach(btn => {
     list.innerHTML = '';
     const rows = state.mode === 'own' && state.recipes.length
       ? state.recipes.map((r, i) => [DAYS[i], r.title, r.image])
-      : SAMPLES.map(([d, t]) => [d, t, null]);
+      : SAMPLES.map(([d, t, img]) => [d, t, img]);
     rows.slice(0, 4).forEach(([day, title, image], i) => {
       const li = document.createElement('li');
       const thumb = document.createElement('span'); thumb.className = 'thumb'; thumb.style.background = TONES[i];
