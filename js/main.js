@@ -249,3 +249,59 @@ document.querySelectorAll('.tiers button').forEach(btn => {
   });
   render();
 })();
+// Household journey: user-controlled step buttons. Each shows its screen; nothing advances on its own.
+(function journeySteps() {
+  const steps = [...document.querySelectorAll('.journey-steps button[aria-controls]')];
+  if (!steps.length) return;
+  function select(step) {
+    steps.forEach(b => {
+      const on = b === step;
+      b.setAttribute('aria-pressed', String(on));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  steps.forEach(b => b.addEventListener('click', () => select(b)));
+})();
+
+// Illustrative earnings calculator. Pure local arithmetic: nothing entered here is stored or sent.
+// The 80%-of-gross illustration is shown only on local and deploy-preview hosts (release gate B3).
+(function earningsCalculator() {
+  const form = document.querySelector('#calc');
+  if (!form) return;
+  const host = window.location.hostname;
+  const staging = host === 'localhost' || host === '127.0.0.1' || /--createryweb\.netlify\.app$/.test(host);
+  document.querySelectorAll('[data-staging-only]').forEach(el => { el.hidden = !staging; });
+  document.querySelectorAll('[data-production-only]').forEach(el => { el.hidden = staging; });
+  const HOUSEHOLD_PRICE = 9, SHARE = 0.8, PLAN_MONTHLY = 99, PLAN_ANNUAL = 999;
+  const audienceEl = form.querySelector('#calc-audience'), rateEl = form.querySelector('#calc-rate');
+  const rateOut = form.querySelector('#calc-rate-out'), note = form.querySelector('#calc-audience-note');
+  const noteText = note.textContent;
+  const whole = new Intl.NumberFormat('en-US');
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const signed = n => (n < 0 ? '−' : '') + usd.format(Math.abs(n));
+  function update() {
+    const raw = audienceEl.value.trim();
+    const parsed = Number(raw);
+    const valid = raw !== '' && Number.isFinite(parsed) && parsed >= 0 && Number.isInteger(parsed) && parsed <= 100000000;
+    audienceEl.setAttribute('aria-invalid', String(!valid && raw !== ''));
+    note.textContent = valid || raw === '' ? noteText : 'Enter a whole number from 0 to 100,000,000.';
+    note.classList.toggle('is-error', !valid && raw !== '');
+    const audience = valid ? parsed : 0;
+    const rate = Math.min(10, Math.max(0, Number(rateEl.value) || 0));
+    rateOut.textContent = (Number.isInteger(rate) ? rate : rate.toFixed(1)) + '%';
+    const annual = form.querySelector('input[name=calc-billing]:checked')?.value === 'annual';
+    const members = Math.floor(audience * rate / 100);
+    const gross = members * HOUSEHOLD_PRICE;
+    const share = gross * SHARE;
+    const plan = annual ? PLAN_ANNUAL / 12 : PLAN_MONTHLY;
+    const after = Math.round((share - plan) * 100) / 100;
+    form.querySelector('#calc-members').textContent = whole.format(members);
+    form.querySelector('#calc-gross').textContent = usd.format(gross);
+    form.querySelector('#calc-share').textContent = usd.format(share);
+    form.querySelector('#calc-after').textContent = signed(after) + (annual ? ' a month' : '');
+    form.querySelector('#calc-annual').textContent = signed(after * 12);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
+})();
