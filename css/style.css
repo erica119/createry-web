@@ -87,3 +87,9 @@ h2.narrow{max-width:760px}
 @media(max-width:900px){.hero2-grid,.demo-grid{grid-template-columns:1fr}.hero2-visual{min-height:640px;justify-content:center;padding-right:0}.steps3{grid-template-columns:1fr}.price2-grid{grid-template-columns:1fr}}
 @media(max-width:580px){.hero2{padding:56px 0}.hero2-visual{flex-direction:column;justify-content:flex-start}.toasts{position:relative;right:auto;top:auto;margin-top:-18px;width:300px}.toast{width:270px}.chip-dark{display:none}.features4{grid-template-columns:1fr}.hero2-visual{min-height:0}.wordmark{font-size:24px}.marquee{font-size:17px}}
 .demo-form .field,.field{position:relative}
+/* Laptops and narrow desktop windows: the subscriber popups sit on the phone, below the photo */
+@media (min-width:901px) and (max-width:1240px){
+  .toasts{right:60px;top:352px;gap:8px}
+  .toast{width:224px;padding:10px 12px;font-size:12px}
+  .toast:nth-child(3),.chip-dark{display:none}
+}
